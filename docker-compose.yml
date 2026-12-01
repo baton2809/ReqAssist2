@@ -11,6 +11,8 @@ services:
       REQASSIST_BACKEND: ${REQASSIST_BACKEND:-ollama}
       REQASSIST_MODEL: ${REQASSIST_MODEL:-gemma3:12b}
       REQASSIST_NUM_CTX: ${REQASSIST_NUM_CTX:-16384}
+      # свой чеклист: смонтировать файл в контейнер и указать путь к нему
+      REQASSIST_CHECKLIST: ${REQASSIST_CHECKLIST:-/app/examples/checklist_demo.json}
       REQASSIST_LLM_CONCURRENCY: ${REQASSIST_LLM_CONCURRENCY:-1}
       REQASSIST_MAX_QUEUE: ${REQASSIST_MAX_QUEUE:-20}
       REQASSIST_RATE_LIMIT_RPM: ${REQASSIST_RATE_LIMIT_RPM:-100}

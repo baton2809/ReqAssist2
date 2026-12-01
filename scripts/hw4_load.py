@@ -1,7 +1,7 @@
 """Нагрузочное тестирование сервиса проверки БТ (ДЗ 4).
 
 Для каждого сценария поднимает сервис с нужными настройками (контейнер docker compose
-с лимитами пода или локальный uvicorn), запускает locust, раз в 2 секунды снимает
+с лимитами пода или локальный uvicorn), запускает locust, раз в 2-4 секунды снимает
 длину очереди из /metrics и CPU и память сервиса, считает метрики по ступеням нагрузки.
 
 Примеры:
@@ -153,27 +153,38 @@ def percentile(values: list[float], q: float) -> float | None:
 
 
 def summarize(records: list[dict], steps: list[tuple[int, int]], samples: list[dict]) -> list:
-    """Метрики по ступеням; первые 10 секунд ступени - разгон, в расчёт не входят."""
-    start = min(r["t"] for r in records) if records else 0
+    """Метрики по ступеням; первые 10 секунд ступени - разгон, в расчёт не входят.
+
+    Запрос относится к ступени по моменту отправки: для сквозного времени задачи это
+    t минус длительность, иначе долгие задачи попали бы в ступень, где они закончились.
+    Задачи, не завершившиеся до конца теста, в сквозное время не входят: их число -
+    разница между принятыми задачами (202) и validation_e2e.
+    """
+    for r in records:
+        r["t0"] = r["t"] - r["ms"] / 1000
+    start = min(r["t0"] for r in records) if records else 0
     result, offset = [], 0
     for users, seconds in steps:
         lo, hi = start + offset + 10, start + offset + seconds
-        window = [r for r in records if lo <= r["t"] < hi]
+        window = [r for r in records if lo <= r["t0"] < hi]
         span = hi - lo
         names = sorted({r["name"] for r in window})
         by_name = {}
         for name in names:
             rows = [r for r in window if r["name"] == name]
             ok = [r["ms"] for r in rows if r["ok"]]
+            rejected = [r["ms"] for r in rows if r["status"] == 429]
             by_name[name] = {
                 "count": len(rows),
+                "ok_count": len(ok),
                 "rps": round(len(rows) / span, 2),
                 "ok_rps": round(len(ok) / span, 2),
                 "p50_ms": percentile(ok, 0.5),
                 "p95_ms": percentile(ok, 0.95),
                 "p99_ms": percentile(ok, 0.99),
                 "error_share": round(1 - len(ok) / len(rows), 4) if rows else None,
-                "status_429": sum(r["status"] == 429 for r in rows),
+                "status_429": len(rejected),
+                "p95_429_ms": percentile(rejected, 0.95),
                 "status_200": sum(r["status"] == 200 for r in rows),
                 "status_202": sum(r["status"] == 202 for r in rows),
             }
@@ -238,6 +249,9 @@ def main() -> None:
     parser.add_argument("--scenario", nargs="+", default=["all"])
     parser.add_argument("--target", choices=["docker", "local"], default="docker")
     parser.add_argument("--quick", action="store_true", help="ступени по 15 с, без отчёта")
+    parser.add_argument(
+        "--from-raw", action="store_true", help="пересчитать агрегаты из data/loadtest без прогона"
+    )
     args = parser.parse_args()
     names = list(SCENARIOS) if args.scenario == ["all"] else args.scenario
     out = ROOT / ("data/loadtest/quick.json" if args.quick else "reports/hw4/loadtest.json")
@@ -249,6 +263,20 @@ def main() -> None:
         ).stdout.strip(),
         "date": datetime.now(UTC).strftime("%Y-%m-%d"),
     }
+    if args.from_raw:
+        for name in names:
+            raw = ROOT / "data/loadtest" / name
+            if not (raw / "requests.jsonl").exists() or name not in report["scenarios"]:
+                continue
+            records = [json.loads(x) for x in (raw / "requests.jsonl").read_text().splitlines()]
+            samples = json.loads((raw / "samples.json").read_text())
+            steps = [
+                tuple(int(x) for x in s.split(":"))
+                for s in report["scenarios"][name]["load"]["LOAD_STEPS"].split(",")
+            ]
+            report["scenarios"][name]["steps"] = summarize(records, steps, samples)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return
     for name in names:
         report["scenarios"][name] = run(name, args.target, args.quick)
         out.parent.mkdir(parents=True, exist_ok=True)
