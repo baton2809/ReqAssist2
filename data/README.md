@@ -60,3 +60,7 @@ REQASSIST_DIR=/путь/к/ReqAssist uv run --group eda --group ml jupyter nbcon
 ```
 
 Прогон можно прерывать: уже выполненные пары документ-запуск пропускаются. Ноутбук пересчитывает метрики из `data/runs/`, сохраняет `reports/hw3/metrics.json` и графики в `reports/figures/`.
+
+## Данные нагрузочного теста ДЗ 4
+
+Нагрузочный тест работает на вымышленных документах из `examples/`, реальные БТ в нём не участвуют. Сырые журналы запросов (`data/loadtest/<сценарий>/requests.jsonl`), замеры очереди, CPU и памяти (`samples.json`) и CSV locust остаются локально; в git попадают агрегаты по ступеням нагрузки в `reports/hw4/loadtest.json` и графики `reports/figures/hw4_*.png`.

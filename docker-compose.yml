@@ -1,0 +1,30 @@
+# Запуск: docker compose up --build
+# Модель по умолчанию - Ollama на хосте (на macOS в контейнере нет ускорения Metal).
+# Заглушка вместо модели: REQASSIST_BACKEND=stub docker compose up --build
+name: reqassist
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      REQASSIST_BACKEND: ${REQASSIST_BACKEND:-ollama}
+      REQASSIST_MODEL: ${REQASSIST_MODEL:-gemma3:12b}
+      REQASSIST_NUM_CTX: ${REQASSIST_NUM_CTX:-16384}
+      REQASSIST_LLM_CONCURRENCY: ${REQASSIST_LLM_CONCURRENCY:-1}
+      REQASSIST_MAX_QUEUE: ${REQASSIST_MAX_QUEUE:-20}
+      REQASSIST_RATE_LIMIT_RPM: ${REQASSIST_RATE_LIMIT_RPM:-100}
+      REQASSIST_STUB_DELAY: ${REQASSIST_STUB_DELAY:-1}
+      REQASSIST_STUB_ERROR_RATE: ${REQASSIST_STUB_ERROR_RATE:-0}
+      REQASSIST_SYNC_TIMEOUT: ${REQASSIST_SYNC_TIMEOUT:-120}
+      REQASSIST_JOB_DEADLINE: ${REQASSIST_JOB_DEADLINE:-300}
+      REQASSIST_L1_MODE: ${REQASSIST_L1_MODE:-monitor}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # лимиты пода продукта: 0.5 CPU и около 1 ГБ памяти
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1000M
+    restart: unless-stopped
