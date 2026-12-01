@@ -93,9 +93,9 @@ class OllamaBackend:
     async def ready(self) -> bool:
         try:
             response = await self.client.get("/api/tags", timeout=3)
-        except httpx.TransportError:
+            names = {m.get("name") for m in response.json().get("models", [])}
+        except (httpx.TransportError, ValueError):
             return False
-        names = {m.get("name") for m in response.json().get("models", [])}
         return response.status_code == 200 and self.model in names
 
     async def close(self) -> None:

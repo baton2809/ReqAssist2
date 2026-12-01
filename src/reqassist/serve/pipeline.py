@@ -100,6 +100,10 @@ class Pipeline:
         self.version = prompt_version()
         self.rng = random.Random()  # noqa: S311 - джиттер повторов
 
+    def screen(self, text: str) -> list[str]:
+        """L1 до постановки в очередь: дешёвая проверка, в режиме block отказ сразу."""
+        return l1_matches(ZERO_WIDTH.sub("", text))
+
     def prepare(self, html: str | None, text: str | None) -> str:
         return normalize_html(html) if html else (text or "")
 
@@ -148,7 +152,7 @@ class Pipeline:
                 if attempt + 1 == self.settings.llm_retries:
                     raise
                 trace.retries += 1
-                await asyncio.sleep(2**attempt + self.rng.random())
+                await asyncio.sleep(self._backoff(attempt))
                 continue
             trace.add("llm", time.monotonic() - started)
             self.breaker.success()
@@ -157,6 +161,10 @@ class Pipeline:
             trace.output_tokens += reply.output_tokens
             return reply
         raise LLMUnavailableError("нет попыток")
+
+    def _backoff(self, attempt: int) -> float:
+        """Экспоненциальная задержка перед повтором с jitter: 1-2 с, затем 2-3 с."""
+        return 2**attempt + self.rng.random()
 
     async def run(
         self, text: str, items: dict[str, str], mode: str, on_start: Callable[[], None]
@@ -170,7 +178,14 @@ class Pipeline:
             raise BlockedError(signals)
 
         groups = split_groups(items, mode)
-        parts = await asyncio.gather(*(self._call(g, clean, trace, on_start) for g in groups))
+        calls = [asyncio.create_task(self._call(g, clean, trace, on_start)) for g in groups]
+        try:
+            parts = await asyncio.gather(*calls)
+        except BaseException:
+            # ошибка одного вызова или дедлайн: остальные вызовы не должны тратить квоту
+            for call in calls:
+                call.cancel()
+            raise
         merged = {k: v for part in parts for k, v in part.items()}
 
         started = time.monotonic()

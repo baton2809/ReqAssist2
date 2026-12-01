@@ -27,6 +27,11 @@ from reqassist.serve.schemas import ValidationRequest
 
 log = logging.getLogger("reqassist.serve")
 
+# оценка для проверки окна контекста: около 3 символов русского текста на токен,
+# системный промпт с чеклистом около 2 тыс. токенов и ответ до 3 тыс.
+CHARS_PER_TOKEN = 3
+PROMPT_AND_ANSWER_TOKENS = 5000
+
 SYNC_ERROR_STATUS = {
     "blocked_by_l1": 422,
     "llm_parse_error": 502,
@@ -72,7 +77,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if limited
             else await call_next(request)
         )
-        route = getattr(request.scope.get("route"), "path", "unmatched")
+        route = (
+            "rate_limited" if limited else getattr(request.scope.get("route"), "path", "unmatched")
+        )
         seconds = time.monotonic() - started
         metrics.REQUESTS.labels(route, str(response.status_code)).inc()
         metrics.REQUEST_SECONDS.labels(route).observe(seconds)
@@ -92,9 +99,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return response
 
     def _rate_limited(request: Request) -> bool:
-        if settings.rate_limit_rpm <= 0 or not request.url.path.startswith("/v1/"):
+        """Лимит на приём проверок; опрос статуса и служебные ручки не ограничиваются."""
+        if (
+            settings.rate_limit_rpm <= 0
+            or request.method != "POST"
+            or not request.url.path.startswith("/v1/")
+        ):
             return False
-        client = request.client.host if request.client else "unknown"
+        # за ingress адрес клиента - первый в X-Forwarded-For; в продукте ключом станет
+        # пользователь из токена, иначе все аналитики за одним шлюзом делят лимит
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        client = forwarded or (request.client.host if request.client else "unknown")
         window = request.app.state.windows[client]
         now = time.monotonic()
         if now - window[0] >= 60:
@@ -113,11 +128,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         started = time.monotonic()
         text = await asyncio.to_thread(pipeline.prepare, body.html, body.text)
         metrics.STAGE.labels("normalize").observe(time.monotonic() - started)
+        # документ, который не помещается в окно модели вместе с ответом, модель молча обрежет
+        if len(text) / CHARS_PER_TOKEN + PROMPT_AND_ANSWER_TOKENS > settings.num_ctx:
+            metrics.REJECTED.labels("too_long_for_model").inc()
+            return None, JSONResponse({"error": "document_exceeds_context"}, 413)
+        if settings.l1_mode == "block" and pipeline.screen(text):
+            metrics.REJECTED.labels("blocked_by_l1").inc()
+            return None, JSONResponse({"error": "blocked_by_l1"}, 422)
         try:
             job, cached = request.app.state.jobs.submit(text, items, body.mode)
-        except QueueFullError:
-            metrics.REJECTED.labels("queue_full").inc()
-            return None, JSONResponse({"error": "queue_full"}, 429, {"Retry-After": "30"})
+        except QueueFullError as exc:
+            metrics.REJECTED.labels(exc.reason).inc()
+            return None, JSONResponse(
+                {"error": exc.reason}, 429, {"Retry-After": str(exc.retry_after)}
+            )
         except BreakerOpenError:
             metrics.REJECTED.labels("breaker_open").inc()
             return None, JSONResponse(
