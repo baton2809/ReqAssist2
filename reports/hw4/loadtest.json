@@ -22,15 +22,17 @@
      "seconds": 60,
      "requests": {
       "/v1/validate": {
-       "count": 1519,
-       "rps": 30.38,
-       "ok_rps": 30.38,
-       "p50_ms": 24.0,
+       "count": 1518,
+       "ok_count": 1518,
+       "rps": 30.36,
+       "ok_rps": 30.36,
+       "p50_ms": 24.1,
        "p95_ms": 76.5,
        "p99_ms": 96.2,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 1519,
+       "p95_429_ms": null,
+       "status_200": 1518,
        "status_202": 0
       }
      },
@@ -45,6 +47,7 @@
      "requests": {
       "/v1/validate": {
        "count": 891,
+       "ok_count": 891,
        "rps": 17.82,
        "ok_rps": 17.82,
        "p50_ms": 274.9,
@@ -52,6 +55,7 @@
        "p99_ms": 816.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 891,
        "status_202": 0
       }
@@ -66,15 +70,17 @@
      "seconds": 60,
      "requests": {
       "/v1/validate": {
-       "count": 601,
-       "rps": 12.02,
-       "ok_rps": 12.02,
-       "p50_ms": 707.0,
+       "count": 603,
+       "ok_count": 603,
+       "rps": 12.06,
+       "ok_rps": 12.06,
+       "p50_ms": 715.4,
        "p95_ms": 1790.2,
        "p99_ms": 2077.6,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 601,
+       "p95_429_ms": null,
+       "status_200": 603,
        "status_202": 0
       }
      },
@@ -88,15 +94,17 @@
      "seconds": 60,
      "requests": {
       "/v1/validate": {
-       "count": 549,
-       "rps": 10.98,
-       "ok_rps": 10.98,
-       "p50_ms": 1691.1,
-       "p95_ms": 3238.4,
-       "p99_ms": 4084.4,
+       "count": 553,
+       "ok_count": 553,
+       "rps": 11.06,
+       "ok_rps": 11.06,
+       "p50_ms": 1698.6,
+       "p95_ms": 3896.5,
+       "p99_ms": 4998.0,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 549,
+       "p95_429_ms": null,
+       "status_200": 553,
        "status_202": 0
       }
      },
@@ -110,15 +118,17 @@
      "seconds": 60,
      "requests": {
       "/v1/validate": {
-       "count": 521,
-       "rps": 10.42,
-       "ok_rps": 10.42,
-       "p50_ms": 3487.3,
-       "p95_ms": 6218.0,
-       "p99_ms": 6813.2,
+       "count": 484,
+       "ok_count": 484,
+       "rps": 9.68,
+       "ok_rps": 9.68,
+       "p50_ms": 3497.7,
+       "p95_ms": 6284.5,
+       "p99_ms": 6813.5,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 521,
+       "p95_429_ms": null,
+       "status_200": 484,
        "status_202": 0
       }
      },
@@ -647,6 +657,7 @@
      "requests": {
       "/v1/validations": {
        "count": 24,
+       "ok_count": 24,
        "rps": 0.48,
        "ok_rps": 0.48,
        "p50_ms": 28.6,
@@ -654,11 +665,13 @@
        "p99_ms": 41.7,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 24
       },
       "/v1/validations/{id}": {
        "count": 46,
+       "ok_count": 46,
        "rps": 0.92,
        "ok_rps": 0.92,
        "p50_ms": 12.7,
@@ -666,18 +679,21 @@
        "p99_ms": 96.3,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 46,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 23,
-       "rps": 0.46,
-       "ok_rps": 0.46,
+       "count": 24,
+       "ok_count": 24,
+       "rps": 0.48,
+       "ok_rps": 0.48,
        "p50_ms": 1065.6,
        "p95_ms": 1085.5,
        "p99_ms": 1142.0,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -692,19 +708,22 @@
      "seconds": 60,
      "requests": {
       "/v1/validations": {
-       "count": 73,
-       "rps": 1.46,
-       "ok_rps": 1.46,
-       "p50_ms": 29.0,
+       "count": 72,
+       "ok_count": 72,
+       "rps": 1.44,
+       "ok_rps": 1.44,
+       "p50_ms": 29.1,
        "p95_ms": 63.5,
        "p99_ms": 84.0,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
-       "status_202": 73
+       "status_202": 72
       },
       "/v1/validations/{id}": {
        "count": 146,
+       "ok_count": 146,
        "rps": 2.92,
        "ok_rps": 2.92,
        "p50_ms": 11.3,
@@ -712,18 +731,21 @@
        "p99_ms": 81.6,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 146,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 73,
-       "rps": 1.46,
-       "ok_rps": 1.46,
+       "count": 72,
+       "ok_count": 72,
+       "rps": 1.44,
+       "ok_rps": 1.44,
        "p50_ms": 1062.9,
        "p95_ms": 1132.5,
        "p99_ms": 1698.8,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -739,6 +761,7 @@
      "requests": {
       "/v1/validations": {
        "count": 132,
+       "ok_count": 132,
        "rps": 2.64,
        "ok_rps": 2.64,
        "p50_ms": 25.3,
@@ -746,30 +769,35 @@
        "p99_ms": 98.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 132
       },
       "/v1/validations/{id}": {
-       "count": 314,
-       "rps": 6.28,
-       "ok_rps": 6.28,
-       "p50_ms": 10.4,
+       "count": 313,
+       "ok_count": 313,
+       "rps": 6.26,
+       "ok_rps": 6.26,
+       "p50_ms": 10.3,
        "p95_ms": 34.7,
        "p99_ms": 57.0,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 314,
+       "p95_429_ms": null,
+       "status_200": 313,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 131,
-       "rps": 2.62,
-       "ok_rps": 2.62,
-       "p50_ms": 1080.1,
+       "count": 132,
+       "ok_count": 132,
+       "rps": 2.64,
+       "ok_rps": 2.64,
+       "p50_ms": 1080.4,
        "p95_ms": 1612.2,
        "p99_ms": 2097.3,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -784,38 +812,44 @@
      "seconds": 60,
      "requests": {
       "/v1/validations": {
-       "count": 147,
-       "rps": 2.94,
-       "ok_rps": 2.94,
-       "p50_ms": 27.8,
+       "count": 148,
+       "ok_count": 148,
+       "rps": 2.96,
+       "ok_rps": 2.96,
+       "p50_ms": 28.1,
        "p95_ms": 54.8,
        "p99_ms": 83.8,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
-       "status_202": 147
+       "status_202": 148
       },
       "/v1/validations/{id}": {
-       "count": 867,
-       "rps": 17.34,
-       "ok_rps": 17.34,
+       "count": 870,
+       "ok_count": 870,
+       "rps": 17.4,
+       "ok_rps": 17.4,
        "p50_ms": 9.4,
        "p95_ms": 36.0,
        "p99_ms": 63.6,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 867,
+       "p95_429_ms": null,
+       "status_200": 870,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 149,
-       "rps": 2.98,
-       "ok_rps": 2.98,
-       "p50_ms": 3099.3,
-       "p95_ms": 3624.5,
-       "p99_ms": 3716.8,
+       "count": 148,
+       "ok_count": 148,
+       "rps": 2.96,
+       "ok_rps": 2.96,
+       "p50_ms": 3101.8,
+       "p95_ms": 3646.1,
+       "p99_ms": 3962.1,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -831,6 +865,7 @@
      "requests": {
       "/v1/validations": {
        "count": 460,
+       "ok_count": 148,
        "rps": 9.2,
        "ok_rps": 2.96,
        "p50_ms": 26.1,
@@ -838,30 +873,35 @@
        "p99_ms": 205.9,
        "error_share": 0.6783,
        "status_429": 312,
+       "p95_429_ms": 86.4,
        "status_200": 0,
        "status_202": 148
       },
       "/v1/validations/{id}": {
-       "count": 1985,
-       "rps": 39.7,
-       "ok_rps": 39.7,
-       "p50_ms": 9.8,
+       "count": 1986,
+       "ok_count": 1986,
+       "rps": 39.72,
+       "ok_rps": 39.72,
+       "p50_ms": 9.9,
        "p95_ms": 35.8,
        "p99_ms": 69.1,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 1985,
+       "p95_429_ms": null,
+       "status_200": 1986,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 148,
-       "rps": 2.96,
-       "ok_rps": 2.96,
-       "p50_ms": 7172.7,
-       "p95_ms": 7358.1,
-       "p99_ms": 7429.4,
+       "count": 130,
+       "ok_count": 130,
+       "rps": 2.6,
+       "ok_rps": 2.6,
+       "p50_ms": 7156.6,
+       "p95_ms": 7338.8,
+       "p99_ms": 7425.5,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -1468,6 +1508,7 @@
      "requests": {
       "/v1/validations": {
        "count": 18,
+       "ok_count": 18,
        "rps": 0.04,
        "ok_rps": 0.04,
        "p50_ms": 31.9,
@@ -1475,11 +1516,13 @@
        "p99_ms": 40.0,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 18
       },
       "/v1/validations/{id}": {
-       "count": 1666,
+       "count": 1665,
+       "ok_count": 1665,
        "rps": 3.54,
        "ok_rps": 3.54,
        "p50_ms": 12.3,
@@ -1487,18 +1530,21 @@
        "p99_ms": 34.4,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 1666,
+       "p95_429_ms": null,
+       "status_200": 1665,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 19,
+       "count": 18,
+       "ok_count": 18,
        "rps": 0.04,
        "ok_rps": 0.04,
-       "p50_ms": 145288.5,
-       "p95_ms": 294982.2,
-       "p99_ms": 294982.2,
+       "p50_ms": 153363.9,
+       "p95_ms": 222063.8,
+       "p99_ms": 222063.8,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -1514,6 +1560,7 @@
      "requests": {
       "/v1/validations": {
        "count": 12,
+       "ok_count": 12,
        "rps": 0.05,
        "ok_rps": 0.05,
        "p50_ms": 32.2,
@@ -1521,31 +1568,22 @@
        "p99_ms": 52.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 12
       },
       "/v1/validations/{id}": {
-       "count": 2185,
-       "rps": 9.5,
-       "ok_rps": 9.5,
+       "count": 2189,
+       "ok_count": 2189,
+       "rps": 9.52,
+       "ok_rps": 9.52,
        "p50_ms": 14.4,
        "p95_ms": 32.3,
        "p99_ms": 47.4,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 2185,
-       "status_202": 0
-      },
-      "validation_e2e": {
-       "count": 10,
-       "rps": 0.04,
-       "ok_rps": 0.04,
-       "p50_ms": 153364.4,
-       "p95_ms": 222063.8,
-       "p99_ms": 222063.8,
-       "error_share": 0.0,
-       "status_429": 0,
-       "status_200": 0,
+       "p95_429_ms": null,
+       "status_200": 2189,
        "status_202": 0
       }
      },
@@ -2933,38 +2971,44 @@
      "seconds": 180,
      "requests": {
       "/v1/validations": {
-       "count": 3178,
-       "rps": 18.69,
-       "ok_rps": 18.69,
+       "count": 3176,
+       "ok_count": 3176,
+       "rps": 18.68,
+       "ok_rps": 18.68,
        "p50_ms": 19.4,
        "p95_ms": 51.8,
        "p99_ms": 111.6,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 3164,
+       "p95_429_ms": null,
+       "status_200": 3162,
        "status_202": 14
       },
       "/v1/validations/{id}": {
-       "count": 214,
-       "rps": 1.26,
-       "ok_rps": 1.26,
-       "p50_ms": 12.8,
+       "count": 234,
+       "ok_count": 234,
+       "rps": 1.38,
+       "ok_rps": 1.38,
+       "p50_ms": 13.6,
        "p95_ms": 31.3,
        "p99_ms": 32.8,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 214,
+       "p95_429_ms": null,
+       "status_200": 234,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 3196,
-       "rps": 18.8,
-       "ok_rps": 18.8,
-       "p50_ms": 19.9,
-       "p95_ms": 61.3,
-       "p99_ms": 547.7,
+       "count": 3176,
+       "ok_count": 3176,
+       "rps": 18.68,
+       "ok_rps": 18.68,
+       "p50_ms": 19.7,
+       "p95_ms": 56.5,
+       "p99_ms": 128.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -3348,6 +3392,7 @@
      "requests": {
       "/v1/validations": {
        "count": 2,
+       "ok_count": 2,
        "rps": 0.0,
        "ok_rps": 0.0,
        "p50_ms": 180.9,
@@ -3355,11 +3400,13 @@
        "p99_ms": 180.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 2
       },
       "/v1/validations/{id}": {
        "count": 194,
+       "ok_count": 194,
        "rps": 0.47,
        "ok_rps": 0.47,
        "p50_ms": 26.3,
@@ -3367,18 +3414,21 @@
        "p99_ms": 1456.8,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 194,
        "status_202": 0
       },
       "validation_e2e": {
        "count": 2,
+       "ok_count": 1,
        "rps": 0.0,
        "ok_rps": 0.0,
-       "p50_ms": 81593.4,
-       "p95_ms": 81593.4,
-       "p99_ms": 81593.4,
-       "error_share": 0.0,
+       "p50_ms": 74563.6,
+       "p95_ms": 74563.6,
+       "p99_ms": 74563.6,
+       "error_share": 0.5,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -3393,38 +3443,44 @@
      "seconds": 600,
      "requests": {
       "/v1/validations": {
-       "count": 771,
-       "rps": 1.31,
-       "ok_rps": 1.31,
+       "count": 769,
+       "ok_count": 769,
+       "rps": 1.3,
+       "ok_rps": 1.3,
        "p50_ms": 22.1,
        "p95_ms": 91.7,
        "p99_ms": 247.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
-       "status_202": 771
+       "status_202": 769
       },
       "/v1/validations/{id}": {
-       "count": 864,
+       "count": 862,
+       "ok_count": 862,
        "rps": 1.46,
        "ok_rps": 1.46,
-       "p50_ms": 12.7,
+       "p50_ms": 12.8,
        "p95_ms": 45.5,
        "p99_ms": 168.1,
        "error_share": 0.0,
        "status_429": 0,
-       "status_200": 864,
+       "p95_429_ms": null,
+       "status_200": 862,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 771,
-       "rps": 1.31,
+       "count": 768,
+       "ok_count": 0,
+       "rps": 1.3,
        "ok_rps": 0.0,
        "p50_ms": null,
        "p95_ms": null,
        "p99_ms": null,
        "error_share": 1.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -5216,7 +5272,11 @@
     }
    ],
    "target": "docker",
-   "limits": "0.5 CPU, 1000 МиБ (docker compose)"
+   "limits": "0.5 CPU, 1000 МиБ (docker compose)",
+   "completed_e2e_s": [
+    81.6,
+    74.6
+   ]
   },
   "S5_oom_local": {
    "title": "реальная модель gemma3:12b: сначала 1 аналитик, затем 3 одновременно - вторая попытка без Docker, снова нехватка памяти GPU",
@@ -5245,6 +5305,7 @@
      "requests": {
       "/v1/validations": {
        "count": 97,
+       "ok_count": 97,
        "rps": 0.24,
        "ok_rps": 0.24,
        "p50_ms": 9.7,
@@ -5252,11 +5313,13 @@
        "p99_ms": 492.9,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 97
       },
       "/v1/validations/{id}": {
        "count": 199,
+       "ok_count": 199,
        "rps": 0.49,
        "ok_rps": 0.49,
        "p50_ms": 7.6,
@@ -5264,11 +5327,13 @@
        "p99_ms": 462.1,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 199,
        "status_202": 0
       },
       "validation_e2e": {
        "count": 97,
+       "ok_count": 0,
        "rps": 0.24,
        "ok_rps": 0.0,
        "p50_ms": null,
@@ -5276,6 +5341,7 @@
        "p99_ms": null,
        "error_share": 1.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -5291,6 +5357,7 @@
      "requests": {
       "/v1/validations": {
        "count": 849,
+       "ok_count": 849,
        "rps": 1.44,
        "ok_rps": 1.44,
        "p50_ms": 15.2,
@@ -5298,11 +5365,13 @@
        "p99_ms": 204.0,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 849
       },
       "/v1/validations/{id}": {
        "count": 849,
+       "ok_count": 849,
        "rps": 1.44,
        "ok_rps": 1.44,
        "p50_ms": 6.1,
@@ -5310,18 +5379,21 @@
        "p99_ms": 567.0,
        "error_share": 0.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 849,
        "status_202": 0
       },
       "validation_e2e": {
-       "count": 849,
-       "rps": 1.44,
+       "count": 846,
+       "ok_count": 0,
+       "rps": 1.43,
        "ok_rps": 0.0,
        "p50_ms": null,
        "p95_ms": null,
        "p99_ms": null,
        "error_share": 1.0,
        "status_429": 0,
+       "p95_429_ms": null,
        "status_200": 0,
        "status_202": 0
       }
@@ -8854,7 +8926,8 @@
      "cpu_percent": 2.4,
      "mem_mib": 35.5
     }
-   ]
+   ],
+   "first_job_failed_after_s": 219.0
   },
   "S5_partial": {
    "title": "реальная модель gemma3:12b, третья попытка без Docker, окно 8 тыс. токенов",
@@ -8878,7 +8951,7 @@
  },
  "environment": {
   "host": "Apple M1 Pro, 16 ГБ; генератор нагрузки на той же машине",
-  "commit": "1c40010",
+  "commit": "94ef0d4",
   "date": "2026-12-01"
  }
 }
