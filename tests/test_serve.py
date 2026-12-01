@@ -170,3 +170,21 @@ def test_ollama_server_error_counts_as_unavailable():
     )
     with pytest.raises(LLMUnavailableError):
         asyncio.run(backend.chat("system", "user", {"required": []}, 1))
+
+
+def test_ollama_empty_reply_counts_as_unavailable():
+    """В сломанном состоянии Ollama отвечает 200 с пустым сообщением и done=false."""
+    import asyncio
+
+    import httpx
+
+    from reqassist.serve.backends import LLMUnavailableError, OllamaBackend
+
+    empty = {"model": "", "message": {"role": "", "content": ""}, "done": False}
+    backend = OllamaBackend(Settings())
+    backend.client = httpx.AsyncClient(
+        base_url="http://ollama",
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=empty)),
+    )
+    with pytest.raises(LLMUnavailableError):
+        asyncio.run(backend.chat("system", "user", {"required": []}, 1))

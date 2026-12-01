@@ -16,6 +16,9 @@ class Settings:
     backend: str = field(default_factory=lambda: _env("BACKEND", "ollama"))  # ollama | stub
     model: str = field(default_factory=lambda: _env("MODEL", "gemma3:12b"))
     ollama_url: str = field(default_factory=lambda: _env("OLLAMA_URL", "http://localhost:11434"))
+    # окно контекста модели: 16 тыс. токенов вмещают БТ до ~22 тыс. символов с ответом,
+    # но на 16 ГБ памяти меньшее окно снижает риск нехватки памяти GPU (4.9)
+    num_ctx: int = field(default_factory=lambda: int(_env("NUM_CTX", "16384")))
     # чеклист по умолчанию: JSON [{"id": ..., "text": ...}]; стандартный чеклист продукта
     # в репозиторий не входит и подключается путём к файлу
     checklist_path: Path = field(

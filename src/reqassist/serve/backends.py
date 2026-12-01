@@ -44,6 +44,7 @@ class OllamaBackend:
 
     def __init__(self, settings: Settings):
         self.model = settings.model
+        self.num_ctx = settings.num_ctx
         self.client = httpx.AsyncClient(
             base_url=settings.ollama_url, timeout=httpx.Timeout(settings.llm_timeout, connect=5)
         )
@@ -57,7 +58,12 @@ class OllamaBackend:
             ],
             "stream": False,
             "format": schema,
-            "options": {"temperature": 0.1, "seed": seed, "num_ctx": 16384, "num_predict": 3000},
+            "options": {
+                "temperature": 0.1,
+                "seed": seed,
+                "num_ctx": self.num_ctx,
+                "num_predict": 3000,
+            },
             "keep_alive": "30m",
         }
         started = time.monotonic()
@@ -72,6 +78,10 @@ class OllamaBackend:
             raise LLMUnavailableError(f"HTTP {response.status_code}")
         response.raise_for_status()
         data = response.json()
+        # после сбоя памяти GPU Ollama отвечает 200 с пустым незавершённым сообщением:
+        # это отказ модели, а не ответ, который не удалось разобрать
+        if not data.get("done") or not data.get("message", {}).get("content"):
+            raise LLMUnavailableError("пустой ответ модели")
         return LLMReply(
             content=data["message"]["content"],
             prompt_tokens=data.get("prompt_eval_count", 0),
