@@ -46,7 +46,7 @@ curl -X POST localhost:8000/v1/validations -H 'content-type: application/json' -
 curl localhost:8000/v1/validations/<job_id>
 ```
 
-Документы и чеклист в [examples/](../examples) вымышленные. Стандартный чеклист продукта в репозиторий не входит; сервис берёт чеклист из файла `REQASSIST_CHECKLIST` (JSON со списком `{"id", "text"}`) или из поля `checklist` запроса. Остальные настройки - переменные `REQASSIST_*` в [config.py](../src/reqassist/serve/config.py).
+Документы и чеклист в [examples/](../examples) вымышленные. Стандартный чеклист продукта в репозиторий не входит; сервис берёт чеклист из файла `REQASSIST_CHECKLIST` (JSON со списком `{"id", "text"}`) или из поля `checklist` запроса. В контейнер свой файл монтируется томом, например `docker compose run --service-ports -v ./my_checklist.json:/app/checklist.json -e REQASSIST_CHECKLIST=/app/checklist.json api`. Остальные настройки - переменные `REQASSIST_*` в [config.py](../src/reqassist/serve/config.py).
 
 Тесты и нагрузочный тест:
 
@@ -55,5 +55,7 @@ uv run --group serve --group dev pytest tests
 uv run --group serve --group load python scripts/hw4_load.py --scenario all
 uv run --group load python scripts/hw4_plots.py
 ```
+
+Агрегаты можно пересчитать из сохранённых сырых журналов без нового прогона: `scripts/hw4_load.py --scenario S1 S2 S3 S4 --from-raw`.
 
 Полный нагрузочный прогон занимает около 45 минут и требует запущенного Docker; сценарий S5 - ещё и Ollama с `gemma3:12b`.
