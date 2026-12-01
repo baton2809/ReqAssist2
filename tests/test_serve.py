@@ -153,3 +153,20 @@ def test_lognormal_matches_mean_and_p95():
     values = sorted(_lognormal(68, 108, rng) for _ in range(20000))
     assert statistics.mean(values) == pytest.approx(68, rel=0.03)
     assert values[int(0.95 * len(values))] == pytest.approx(108, rel=0.03)
+
+
+def test_ollama_server_error_counts_as_unavailable():
+    """HTTP 500 от Ollama (например, после нехватки памяти GPU) - повод для повтора."""
+    import asyncio
+
+    import httpx
+
+    from reqassist.serve.backends import LLMUnavailableError, OllamaBackend
+
+    backend = OllamaBackend(Settings())
+    backend.client = httpx.AsyncClient(
+        base_url="http://ollama",
+        transport=httpx.MockTransport(lambda request: httpx.Response(500, text="Compute error")),
+    )
+    with pytest.raises(LLMUnavailableError):
+        asyncio.run(backend.chat("system", "user", {"required": []}, 1))

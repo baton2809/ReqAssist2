@@ -65,7 +65,10 @@ class OllamaBackend:
             response = await self.client.post("/api/chat", json=body)
         except httpx.TransportError as exc:
             raise LLMUnavailableError(type(exc).__name__) from exc
-        if response.status_code in {429, 503}:
+        # 429 и любые 5xx - отказ модели, а не ошибка запроса: повтор и размыкатель.
+        # Так, например, Ollama отвечает 500 после нехватки памяти GPU, пока модель
+        # не перезагрузится (найдено нагрузочным тестом, 4.9)
+        if response.status_code == 429 or response.status_code >= 500:
             raise LLMUnavailableError(f"HTTP {response.status_code}")
         response.raise_for_status()
         data = response.json()
