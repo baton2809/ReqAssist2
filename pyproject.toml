@@ -80,6 +80,8 @@ ignore = [
 "notebooks/**" = ["E501"]
 # тексты промптов: перенос строк изменил бы сам промпт и ключ кеша ответов
 "src/reqassist/llm/validators.py" = ["E501"]
+# скрипт нагрузочного теста запускает docker, git и uvicorn фиксированными командами
+"scripts/hw4_load.py" = ["S603", "S607"]
 
 [tool.ruff.format]
 quote-style = "double"
