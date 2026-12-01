@@ -59,7 +59,8 @@ SCENARIOS = {
         "title": "реальная модель gemma3:12b: сначала 1 аналитик, затем 3 одновременно",
         "server": {"REQASSIST_BACKEND": "ollama", "REQASSIST_RATE_LIMIT_RPM": "0",
                    "REQASSIST_LLM_CONCURRENCY": "1", "REQASSIST_MAX_QUEUE": "20",
-                   "REQASSIST_SYNC_TIMEOUT": "600", "REQASSIST_JOB_DEADLINE": "900"},
+                   "REQASSIST_SYNC_TIMEOUT": "600", "REQASSIST_JOB_DEADLINE": "900",
+                   "REQASSIST_NUM_CTX": "8192"},
         "load": {"LOAD_MODE": "async", "LOAD_DOC": "small", "LOAD_POOL": "0", "LOAD_POLL": "2",
                  "LOAD_WAIT": "0:0", "LOAD_STEPS": "1:420,3:600"},
     },
@@ -223,6 +224,8 @@ def run(name: str, target: str, quick: bool = False) -> dict:
     (raw / "samples.json").write_text(json.dumps(samples))
     return {
         "title": spec["title"],
+        "target": target,
+        "limits": "0.5 CPU, 1000 МиБ (docker compose)" if target == "docker" else "нет",
         "server": spec["server"],
         "load": spec["load"],
         "steps": summarize(records, steps, samples),
@@ -240,8 +243,6 @@ def main() -> None:
     out = ROOT / ("data/loadtest/quick.json" if args.quick else "reports/hw4/loadtest.json")
     report = json.loads(out.read_text()) if out.exists() else {"scenarios": {}}
     report["environment"] = {
-        "target": args.target,
-        "limits": "0.5 CPU, 1000 МиБ (docker compose)" if args.target == "docker" else "нет",
         "host": "Apple M1 Pro, 16 ГБ; генератор нагрузки на той же машине",
         "commit": subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True
@@ -251,7 +252,7 @@ def main() -> None:
     for name in names:
         report["scenarios"][name] = run(name, args.target, args.quick)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{name}: готово", flush=True)
 
 

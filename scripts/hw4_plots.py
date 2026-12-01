@@ -33,7 +33,8 @@ def overhead(s1: dict) -> None:
     ax2.set(xlabel="пользователей", ylabel="проверок в секунду", title="S1: пропускная способность")
     ax2b = ax2.twinx()
     ax2b.plot(users, [s["cpu_percent_mean"] for s in s1["steps"]], "s--", color="tab:red")
-    ax2b.set_ylabel("CPU сервиса, %", color="tab:red")
+    ax2b.set_ylabel("CPU сервиса, % ядра (лимит 50)", color="tab:red")
+    ax2b.set_ylim(0, 100)
     save("hw4_overhead")
 
 
